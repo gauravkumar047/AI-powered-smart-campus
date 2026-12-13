@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Digital Notice Board | Smart Campus{% endblock %}
+
+{% block styles %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/notices.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-icon">
+            <i class="bi bi-megaphone"></i>
+        </div>
+
+        <div class="hero-text">
+            <h1>Digital Notice Board</h1>
+            <p>
+                Campus announcements, academic updates,
+                examinations, events and other important
+                information for students.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+
+    <div class="toolbar">
+
+        <div class="search-box">
+            <i class="bi bi-search"></i>
+            <input type="search"
+                   id="searchInput"
+                   aria-label="Search notices"
+                   placeholder="Search notices (e.g., exam, workshop...)">
+        </div>
+
+        <div class="filters">
+
+            <button class="filter-btn active" data-filter="all">
+                All Notices
+            </button>
+
+            <button class="filter-btn" data-filter="examination">
+                <i class="bi bi-mortarboard"></i>
+                Examination
+            </button>
+
+            <button class="filter-btn" data-filter="academic">
+                <i class="bi bi-book"></i>
+                Academic
+            </button>
+
+            <button class="filter-btn" data-filter="events">
+                <i class="bi bi-calendar-event"></i>
+                Events
+            </button>
+
+            <button class="filter-btn" data-filter="general">
+                <i class="bi bi-megaphone"></i>
+                General
+            </button>
+
+        </div>
+    </div>
+
+    <div class="notice-list">
+
+        {% for notice in notices %}
+
+        <article class="notice-card {{ notice.category | lower }}"
+                 data-category="{{ notice.category | lower }}">
+
+            <div class="notice-icon">
+
+                {% if notice.category == "Examination" %}
+                    <i class="bi bi-calendar-check"></i>
+                {% elif notice.category == "Academic" %}
+                    <i class="bi bi-laptop"></i>
+                {% elif notice.category == "Events" %}
+                    <i class="bi bi-people"></i>
+                {% else %}
+                    <i class="bi bi-info-circle"></i>
+                {% endif %}
+
+            </div>
+
+            <div class="notice-content">
+
+                <div class="notice-heading">
+                    <h2>{{ notice.title }}</h2>
+
+                    {% if notice.priority == "High" %}
+                    <span class="priority-badge">
+                        <i class="bi bi-pin-angle-fill"></i>
+                        Important
+                    </span>
+                    {% endif %}
+                </div>
+
+                <p class="notice-description">
+                    {{ notice.description }}
+                </p>
+
+            </div>
+
+            <div class="notice-meta">
+
+                <span class="notice-date">
+                    <i class="bi bi-calendar3"></i>
+                    {{ notice.date }}
+                </span>
+
+                <span class="category-badge">
+                    {{ notice.category }}
+                </span>
+
+            </div>
+
+            <button class="details-btn">
+                View Details
+                <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="empty-state" id="emptyState">
+        <i class="bi bi-search"></i>
+        <h3>No notices found</h3>
+        <p>Try another keyword or category.</p>
+    </div>
+
+    <p class="result-count" id="resultCount"></p>
+
+</div>
+
+<dialog id="noticeDialog">
+
+    <button class="close-btn" id="closeDialog"
+            aria-label="Close notice details">
+        <i class="bi bi-x-lg"></i>
+    </button>
+
+    <h2 id="dialogTitle"></h2>
+    <p id="dialogDate"></p>
+    <p id="dialogDescription"></p>
+    <p id="dialogCategory"></p>
+
+</dialog>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/notices.js') }}"></script>
+{% endblock %}
